@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Ankit Linkesh</title>
+<meta name="description" content="Ankit Linkesh builds autonomous systems, agent software and low-level runtimes, and publishes the measurements behind them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ankit Linkesh">
+<meta property="og:description" content="Autonomous systems, agent software and low-level runtimes, with the measurements behind them.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Person", "name": "Ankit Linkesh", "sameAs": ["https://github.com/ankitlinkesh"] }
+</script>
+<script>document.documentElement.classList.add('js');</script>
+<style>html, body { margin: 0; background: #e4e4e2; }</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="counter" aria-hidden="true">000</div>
+<button id="skip" type="button">Skip intro</button>
+<p id="status" class="vh" role="status">Loading</p>
+
+<div id="site" tabindex="-1">
+  <header id="hero">
+    <h1 id="logo">Ankit Linkesh</h1>
+    <div class="meta meta-name">Ankit Linkesh</div>
+    <div class="meta meta-kind">Portfolio<br>&copy; 2026</div>
+    <nav class="meta meta-nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="replay" class="meta" type="button">Replay intro</button>
+    <div class="meta meta-scroll" aria-hidden="true">Scroll</div>
+  </header>
+
+  <main>
+    <section id="statement" class="ink">
+      <p class="statement">I build software that has to act on its own: cars that drive from a single camera, agents that ask before they touch your files, runtimes measured against the best available. The performance numbers here come from runs you can repeat.</p>
+    </section>
+
+    <section id="work" tabindex="-1" aria-label="Selected work">
+      <article class="project" data-visual="Screenshot: the simulator's autopilot yielding to a crossing pedestrian.">
+        <div class="project-body">
+          <h2>AutoDriveSim</h2>
+          <p>A 3D driving simulator and a camera-only self-driving stack that drives in it, running in real time on a laptop with no GPU. The autopilot never reads simulator state. It gets a 640&times;360 dashcam, wheel speed and a gyro.</p>
+          <dl class="facts">
+            <div><dt>0</dt><dd>collisions across 480 s of random pedestrian step-outs</dd></div>
+            <div><dt>17</dt><dd>evasive swerves in those runs, all without contact</dd></div>
+            <div><dt>25.5 FPS</dt><dd>on Intel integrated graphics, with detection at 5.3 Hz</dd></div>
+            <div><dt>103</dt><dd>unit and closed-loop behaviour tests</dd></div>
+          </dl>
+          <p class="stack">Python, Panda3D, YOLOv8n, PyTorch, PID control. Built alone.</p>
+          <a class="more" href="https://github.com/ankitlinkesh/Openworld-Autonomous-Driving-Sim">Source and full results</a>
+        </div>
+        <div class="project-visual"></div>
+      </article>
+
+      <article class="project" data-visual="Chart: Thunderbolt costs 286 nanoseconds per task, Taskflow costs 451.">
+        <div class="project-body">
+          <h2>Thunderbolt HT</h2>
+          <p>A parallel CPU task runtime in C++20, with work-stealing deques and dependency-aware scheduling, benchmarked against Taskflow throughout. Getting ahead took five hypotheses, and four were wrong. The real cost was cache-line contention between eight logical cores.</p>
+          <dl class="facts">
+            <div><dt>286 ns</dt><dd>per task, against 451 ns for Taskflow in the same run</dd></div>
+            <div><dt>1.19&times;</dt><dd>faster than Taskflow on the full simulation frame graph</dd></div>
+            <div><dt>123</dt><dd>tests under Debug, Release and AddressSanitizer</dd></div>
+          </dl>
+          <p class="stack">C++20, CMake, GitHub Actions. Measured on a 15 W i5-10310U.</p>
+          <a class="more" href="https://github.com/ankitlinkesh/ThunderBolt-HT">Source and full results</a>
+        </div>
+        <div class="project-visual"></div>
+      </article>
+
+      <article class="project" data-visual="The four tiers of the N.O.V.A. permission gate.">
+        <div class="project-body">
+          <h2>N.O.V.A.</h2>
+          <p>A local-first desktop AI agent. Every tool call passes through one permission gate, and untrusted content can propose an action but never authorise it. A confirmation flag from the model carries no authority. Only you can give one.</p>
+          <dl class="facts">
+            <div><dt>183</dt><dd>commits since May 2026, still in active development</dd></div>
+            <div><dt>177</dt><dd>test files, including an adversarial security suite</dd></div>
+            <div><dt>5</dt><dd>cloud LLM providers, with Ollama as the local fallback</dd></div>
+          </dl>
+          <p class="stack">Python, FastAPI, SQLite, Chroma. Built alone. Source-available under PolyForm Noncommercial.</p>
+          <a class="more" href="https://github.com/ankitlinkesh/N.O.V.A--Nexus-of-Omniscient-Virtual-Automation">Source and design notes</a>
+        </div>
+        <div class="project-visual"></div>
+      </article>
+
+      <article class="project" data-visual="Chart: a search-then-filter retriever leaks in 67.6 percent of probes, the secure retriever in 0.">
+        <div class="project-body">
+          <h2>LUMOS RAG</h2>
+          <p>An integrity and access-control pipeline for retrieval systems, built on one rule: a retrieved chunk may supply facts, but can never widen its own scope, authorise a tool call or cause an egress. The write-up also reports where the detector overfits.</p>
+          <dl class="facts">
+            <div><dt>0.0%</dt><dd>cross-tenant leaks in 500 probes, against 67.6% for search-then-filter</dd></div>
+            <div><dt>80 ms</dt><dd>faster at p50 than the leaky retriever, 207 ms against 288 ms</dd></div>
+            <div><dt>2.2&times;</dt><dd>Prompt Guard 2's detection on attacks that beat Microsoft's defences, 51.4% against 23.4%</dd></div>
+          </dl>
+          <p class="stack">Python, bge-small, real EnronQA and LLMail-Inject data. Detection measured before the latest hygiene stage.</p>
+          <a class="more" href="https://github.com/ankitlinkesh/LUMOS">Source and full results</a>
+        </div>
+        <div class="project-visual"></div>
+      </article>
+    </section>
+
+    <section id="also" class="ink">
+      <h2>Also built</h2>
+      <ul class="also">
+        <li><a href="https://github.com/ankitlinkesh/SmartRoute-AI"><strong>SmartRoute AI</strong><span>Student transport routing and fleet planning with OR-Tools and OSRM</span><em>Python, Flask</em></a></li>
+        <li><a href="https://github.com/ankitlinkesh/Autonomous-Driving-CARLA"><strong>Driving perception pipeline</strong><span>Lane detection, YOLOv8 tracking and rule-based control, ready to connect to CARLA</span><em>Python, OpenCV</em></a></li>
+        <li><a href="https://github.com/ankitlinkesh/QR-Detector-V2"><strong>QR Detector</strong><span>Offline QR detection with whole-frame recovery for hard video frames</span><em>Python, ZXing-C++</em></a></li>
+        <li><a href="https://github.com/ankitlinkesh/FOLLOW-ME"><strong>Follow-Me</strong><span>AprilTag pose tracking that turns camera input into movement instructions</span><em>Python, OpenCV</em></a></li>
+        <li><a href="https://github.com/ankitlinkesh/KATANA-Frontend"><strong>Katana</strong><span>A scroll-driven WebGL page around a sword generated entirely in code</span><em>Three.js, GLSL</em></a></li>
+      </ul>
+    </section>
+
+    <section id="about" class="ink" tabindex="-1">
+      <h2>About</h2>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>Most of my work sits where software meets something that can go wrong: a car, a desktop, a shared database, a scheduler under load.</p>
+          <p>I write down what failed as carefully as what worked. Thunderbolt's results keep the approaches that measured as noise. LUMOS says plainly that its detector overfits and shows the numbers. N.O.V.A.'s README separates what is real, what sits behind a flag and what is still a stub.</p>
+        </div>
+        <div class="tools">
+          <h3>Works with</h3>
+          <p>Python, C++20, JavaScript</p>
+          <p>PyTorch, YOLO, OpenCV</p>
+          <p>FastAPI, Flask, SQLite</p>
+          <p>Three.js, GLSL, GSAP</p>
+          <p>Panda3D, CMake, GitHub Actions</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="ink" tabindex="-1">
+    <h2>Contact</h2>
+    <ul class="links">
+      <li><a href="https://github.com/ankitlinkesh">GitHub</a></li>
+      <!-- Uncomment and fill these in:
+      <li><a href="mailto:you@example.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/you">LinkedIn</a></li>
+      <li><a href="cv.pdf">CV</a></li>
+      -->
+    </ul>
+    <div id="footer-logo" aria-hidden="true"></div>
+  </footer>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
