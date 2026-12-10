@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "Person", "name": "Ankit Linkesh", "sameAs": ["https://github.com/ankitlinkesh"] }
+{ "@context": "https://schema.org", "@type": "Person", "name": "Ankit Linkesh", "sameAs": ["https://github.com/ankitlinkesh", "https://www.linkedin.com/in/ankit-linkesh-838990381"] }
 </script>
 <script>document.documentElement.classList.add('js');</script>
 <style>html, body { margin: 0; background: #e4e4e2; }</style>
@@ -31,6 +31,7 @@
     <div class="meta meta-kind">Portfolio<br>&copy; 2026</div>
     <nav class="meta meta-nav" aria-label="Main">
       <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -109,6 +110,12 @@
     <section id="also" class="ink">
       <h2>Also built</h2>
       <ul class="also">
+        <li><a href="https://github.com/ankitlinkesh/costa-marina"><strong>Costa Marina</strong><span>Real Chennai rebuilt as a drivable open world from OpenStreetMap, starting with Napier Bridge to Marina Beach. In progress</span><em>Unreal Engine 5.8, C++, Blender</em></a></li>
+        <li><a href="https://github.com/ankitlinkesh/low-bitrate-video-link"><strong>Low-Bitrate Video Link</strong><span>Live video over about 100 kbps of radio: Jetson Nano H.265 encode, 720p rebuilt by a fine-tuned upscaler, about 0.5 s median latency</span><em>Jetson Nano, FFmpeg, Real-ESRGAN</em></a></li>
+        <li><a href="https://github.com/ankitlinkesh/jetson-person-pipeline"><strong>Jetson Person Pipeline</strong><span>Person detection on a Jetson Nano with GPU preprocessing and FP16 TensorRT, 30 FPS end to end at 640&times;384</span><em>Rust, CUDA, TensorRT</em></a></li>
+        <li><a href="https://github.com/ankitlinkesh/aerial-person-detector"><strong>Aerial Person Detector</strong><span>A compact YOLO26n that finds people in top-down drone footage, 0.51 mAP50 on VisDrone people, pushed toward night scenes</span><em>Python, YOLO26n</em></a></li>
+        <li><div class="row"><strong>3D page LLM fine-tune</strong><span>Qwen3-VL 4B and 8B tuned with LoRA to turn a brief into a scroll-animated 3D page, 4B pass rate from 0/20 to 11/20</span><em>PyTorch, PEFT/LoRA, R3F</em></div></li>
+        <li><a href="https://github.com/ankitlinkesh/city-drive"><strong>City Drive</strong><span>A free-roam browser driving game with slip-angle car physics, AI traffic, signals, pedestrians and a day/night mode</span><em>JavaScript, three.js</em></a></li>
         <li><a href="https://github.com/ankitlinkesh/SmartRoute-AI"><strong>SmartRoute AI</strong><span>Student transport routing and fleet planning with OR-Tools and OSRM</span><em>Python, Flask</em></a></li>
         <li><a href="https://github.com/ankitlinkesh/Autonomous-Driving-CARLA"><strong>Driving perception pipeline</strong><span>Lane detection, YOLOv8 tracking and rule-based control, ready to connect to CARLA</span><em>Python, OpenCV</em></a></li>
         <li><a href="https://github.com/ankitlinkesh/QR-Detector-V2"><strong>QR Detector</strong><span>Offline QR detection with whole-frame recovery for hard video frames</span><em>Python, ZXing-C++</em></a></li>
@@ -117,20 +124,32 @@
       </ul>
     </section>
 
+    <section id="experience" class="ink" tabindex="-1">
+      <h2>Experience</h2>
+      <ul class="also">
+        <li><div class="row"><strong>AI Research &amp; Development Intern</strong><span>iWerk Infosolutions LLP. Proactive AI agents that act on triggers and context with controlled autonomy, interactive 3D websites in Blender and Three.js, and hardening two shipped products against AI-driven reverse engineering</span><em>Sep 2026 &ndash; Present</em></div></li>
+        <li><div class="row"><strong>Computer Vision Intern</strong><span>Centre for Drone and Space Research, Chennai Institute of Technology. AeroQR Vision, an offline candidate-first QR detection pipeline built for drones</span><em>May &ndash; Jun 2026</em></div></li>
+        <li><div class="row"><strong>Research &amp; Innovation Associate</strong><span>Entrepreneurship Development Cell, CIT. Workshops, startup research and structured feedback for early-stage founders</span><em>Nov 2025 &ndash; Nov 2026</em></div></li>
+        <li><div class="row"><strong>Member, CampusTV</strong><span>Chennai Institute of Technology. Cultural programs and turning campus moments into social media content</span><em>Oct 2025 &ndash; Present</em></div></li>
+      </ul>
+    </section>
+
     <section id="about" class="ink" tabindex="-1">
       <h2>About</h2>
       <div class="about-grid">
         <div class="about-copy">
           <p>Most of my work sits where software meets something that can go wrong: a car, a desktop, a shared database, a scheduler under load.</p>
+          <p>I study Computer Science and Engineering at Chennai Institute of Technology (2025&ndash;2029). Certified OCI Foundations and OCI AI Foundations Associate, with WorldQuant University's computer vision and data science labs behind me. 234 problems solved on LeetCode.</p>
           <p>I write down what failed as carefully as what worked. Thunderbolt's results keep the approaches that measured as noise. LUMOS says plainly that its detector overfits and shows the numbers. N.O.V.A.'s README separates what is real, what sits behind a flag and what is still a stub.</p>
         </div>
         <div class="tools">
           <h3>Works with</h3>
-          <p>Python, C++20, JavaScript</p>
-          <p>PyTorch, YOLO, OpenCV</p>
-          <p>FastAPI, Flask, SQLite</p>
-          <p>Three.js, GLSL, GSAP</p>
-          <p>Panda3D, CMake, GitHub Actions</p>
+          <p>Python, C, C++, Java, JavaScript, Rust</p>
+          <p>PyTorch, YOLO, OpenCV, LoRA, RAG</p>
+          <p>Jetson Nano, TensorRT, CUDA</p>
+          <p>Node.js, Express, React, FastAPI</p>
+          <p>MySQL, PostgreSQL, MongoDB</p>
+          <p>Three.js, Blender, Unreal Engine</p>
         </div>
       </div>
     </section>
@@ -139,12 +158,10 @@
   <footer id="contact" class="ink" tabindex="-1">
     <h2>Contact</h2>
     <ul class="links">
+      <li><a href="mailto:ankitlinkesh.n@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/ankit-linkesh-838990381">LinkedIn</a></li>
       <li><a href="https://github.com/ankitlinkesh">GitHub</a></li>
-      <!-- Uncomment and fill these in:
-      <li><a href="mailto:you@example.com">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/you">LinkedIn</a></li>
-      <li><a href="cv.pdf">CV</a></li>
-      -->
+      <li><a href="https://leetcode.com/ankitlinkesh">LeetCode</a></li>
     </ul>
     <div id="footer-logo" aria-hidden="true"></div>
   </footer>
